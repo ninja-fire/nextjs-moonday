@@ -1,0 +1,17 @@
+name: Dependency check
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # Rules and steps: https://github.com/ninja-fire/renovate-config
+    uses: ninja-fire/renovate-config/.github/workflows/dependency-check.yml@d9d1aa130058bd6a454bf0b74ae3f834dd6617e0
+    with:
+      commands: |
+        npm run lint
+        npm run build
